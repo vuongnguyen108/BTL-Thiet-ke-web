@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Mobile Shop - Orders</title>
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="./assets/css/orders.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Young+Serif&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a class="logo" href="home.html">
+                <span>📱</span>
+                MobileShop
+            </a>
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="orders.html" class="active">Orders</a>
+                <a href="finance.html">Finance</a>
+                <a href="setting.html">Setting</a>
+            </nav>
+            <div class="header-right">
+                <button class="btn-logout">LogOut</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="flex-col-lg-row">
+            <!-- Filters / Search -->
+            <div class="lg-w-1-3">
+                <div class="card">
+                    <h2>Filters</h2>
+                    <p class="text-muted">Tìm kiếm và lọc đơn hàng.</p>
+                    <form id="filters-form">
+                        <div>
+                            <label for="search-order">Search orders</label>
+                            <input id="search-order" type="text" placeholder="ID, customer, phone..." />
+                        </div>
+                        <div>
+                            <label for="filter-status">Status</label>
+                            <select id="filter-status">
+                                <option value="">All</option>
+                                <option value="pending">Pending</option>
+                                <option value="processing">Processing</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="from-date">From</label>
+                            <input id="from-date" type="date" />
+                        </div>
+                        <div>
+                            <label for="to-date">To</label>
+                            <input id="to-date" type="date" />
+                        </div>
+                        <div style="text-align:right;">
+                            <button type="button" class="btn-add" id="btn-apply-filters">Apply</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="lg-w-2-3">
+                <div style="margin-bottom:1rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+                    <div>
+                        <h2>Orders Management</h2>
+                        <p class="text-muted">Xem, lọc và thao tác với các đơn hàng.</p>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; align-items:center;">
+                        <button class="btn-add" id="btn-new-order" style="background:#10b981;">New Order</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div style="overflow-x:auto;">
+                        <table id="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th style="text-align:right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Sample static rows; replace with dynamic data as needed -->
+                                <tr data-order-id="#1001">
+                                    <td>#1001</td>
+                                    <td>Nguyễn Văn A<br/><span class="text-muted">+84 912 345 678</span></td>
+                                    <td>2025-11-01</td>
+                                    <td>1,200,000₫</td>
+                                    <td><span class="badge badge--pending">Pending</span></td>
+                                    <td>
+                                        <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+                                            <button class="action-btn btn-view" title="View">👁️</button>
+                                            <button class="action-btn btn-ship" title="Mark shipped">🚚</button>
+                                            <button class="action-btn btn-cancel" title="Cancel">✖️</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-order-id="#1002">
+                                    <td>#1002</td>
+                                    <td>Trần Thị B<br/><span class="text-muted">+84 933 222 111</span></td>
+                                    <td>2025-10-29</td>
+                                    <td>2,450,000₫</td>
+                                    <td><span class="badge badge--processing">Processing</span></td>
+                                    <td>
+                                        <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+                                            <button class="action-btn btn-view" title="View">👁️</button>
+                                            <button class="action-btn btn-ship" title="Mark shipped">🚚</button>
+                                            <button class="action-btn btn-cancel" title="Cancel">✖️</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-order-id="#1003">
+                                    <td>#1003</td>
+                                    <td>Phạm C<br/><span class="text-muted">+84 901 555 666</span></td>
+                                    <td>2025-10-25</td>
+                                    <td>599,000₫</td>
+                                    <td><span class="badge badge--shipped">Shipped</span></td>
+                                    <td>
+                                        <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+                                            <button class="action-btn btn-view" title="View">👁️</button>
+                                            <button class="action-btn btn-ship" title="Mark shipped" disabled>🚚</button>
+                                            <button class="action-btn btn-cancel" title="Cancel">✖️</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="modal" id="modal">
+        <div class="modal-container">
+            <h3 class="modal-title">ORDER DETAILS</h3>
+            <span class="close-btn">&times;</span>
+            <div id="order-details" style="min-width:320px;">
+                <!-- Filled dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>    
+        // Orders management JavaScript
+        const tableBody = document.querySelector('#orders-table tbody')
+        const modal = document.querySelector('#modal')
+        const closeBtn = modal.querySelector('.close-btn')
+        const orderDetails = document.querySelector('#order-details')
+
+        // Filter controls
+        const searchInput = document.querySelector('#search-order')
+        const statusFilter = document.querySelector('#filter-status')
+        const btnApply = document.querySelector('#btn-apply-filters')
+
+        // Attach action events
+        function attachRowEvents (row) {
+            const btnView = row.querySelector('.btn-view')
+            const btnShip = row.querySelector('.btn-ship')
+            const btnCancel = row.querySelector('.btn-cancel')
+
+            btnView && btnView.addEventListener('click', () => openViewModal(row))
+            btnShip && btnShip.addEventListener('click', () => markShipped(row))
+            btnCancel && btnCancel.addEventListener('click', () => cancelOrder(row))
+        }
+
+        document.querySelectorAll('#orders-table tbody tr').forEach(attachRowEvents)
+
+        function openViewModal(row) {
+            const id = row.dataset.orderId || row.querySelector('td:first-child').textContent
+            const customer = row.querySelector('td:nth-child(2)').innerHTML
+            const date = row.querySelector('td:nth-child(3)').textContent
+            const total = row.querySelector('td:nth-child(4)').textContent
+            const status = row.querySelector('.badge').textContent
+
+            orderDetails.innerHTML = `
+                <p><strong>Order:</strong> ${id}</p>
+                <p><strong>Customer:</strong> ${customer}</p>
+                <p><strong>Date:</strong> ${date}</p>
+                <p><strong>Total:</strong> ${total}</p>
+                <p><strong>Status:</strong> ${status}</p>
+                <hr/>
+                <p class="text-muted">(Chi tiết sản phẩm, địa chỉ giao hàng, và lịch sử trạng thái có thể được hiển thị ở đây.)</p>
+            `
+
+            modal.classList.add('show')
+        }
+
+        function markShipped(row) {
+            const badge = row.querySelector('.badge')
+            if (!badge) return
+            badge.className = 'badge badge--shipped'
+            badge.textContent = 'Shipped'
+            // disable ship button
+            const shipBtn = row.querySelector('.btn-ship')
+            if (shipBtn) shipBtn.disabled = true
+        }
+
+        function cancelOrder(row) {
+            if (!confirm('Bạn có chắc chắn muốn hủy đơn hàng này?')) return
+            const badge = row.querySelector('.badge')
+            if (badge) {
+                badge.className = 'badge badge--cancelled'
+                badge.textContent = 'Cancelled'
+            }
+        }
+
+        // Filters (very lightweight client-side filter for demo)
+        btnApply.addEventListener('click', () => {
+            const q = searchInput.value.trim().toLowerCase()
+            const status = statusFilter.value
+
+            document.querySelectorAll('#orders-table tbody tr').forEach(row => {
+                const text = row.textContent.toLowerCase()
+                const rowStatus = row.querySelector('.badge')?.className || ''
+                const matchQuery = !q || text.includes(q)
+                const matchStatus = !status || rowStatus.includes(status)
+                row.style.display = (matchQuery && matchStatus) ? '' : 'none'
+            })
+        })
+
+        // Modal close
+        closeBtn.onclick = () => modal.classList.remove('show')
+        modal.onclick = () => modal.classList.remove('show')
+        modal.querySelector('.modal-container').addEventListener('click', e => e.stopPropagation())
+
+        // Logout
+        const logOutBtn = document.querySelector('.btn-logout')
+        logOutBtn.onclick = () => { window.location.href = 'index.html' }
+    </script>
+</body>
+</html>
